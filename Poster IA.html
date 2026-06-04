@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfiles de uso de IA — FCF-UNaM | JOTEFA 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --green: #2d6a4f;
+    --orange: #e76f51;
+    --dark: #1a1a1a;
+    --mid: #555;
+    --light: #f5f5f0;
+    --border: #ddd;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    line-height: 1.65;
+  }
+
+  header {
+    background: var(--dark);
+    color: #fff;
+    padding: 2.5rem 2rem 2rem;
+  }
+
+  .event-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 0.8rem;
+  }
+
+  h1 {
+    font-family: 'Lora', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    font-style: italic;
+    font-family: 'Lora', serif;
+    font-size: 0.9rem;
+    color: #bbb;
+    margin-bottom: 1.2rem;
+  }
+
+  .authors {
+    font-size: 0.78rem;
+    color: #999;
+    border-top: 1px solid #333;
+    padding-top: 0.8rem;
+  }
+
+  /* NAV */
+  nav {
+    background: #fff;
+    border-bottom: 2px solid var(--border);
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+
+  nav a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    padding: 0.75rem 1rem;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+
+  nav a:hover {
+    color: var(--green);
+    border-bottom-color: var(--green);
+  }
+
+  main {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  section {
+    margin-bottom: 3rem;
+    scroll-margin-top: 3rem;
+  }
+
+  h2 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green);
+    border-bottom: 2px solid var(--green);
+    padding-bottom: 0.3rem;
+    margin-bottom: 1rem;
+  }
+
+  h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 1rem 0 0.4rem;
+    color: var(--dark);
+  }
+
+  p {
+    font-size: 0.88rem;
+    color: #333;
+    margin-bottom: 0.8rem;
+  }
+
+  /* STAT BOXES */
+  .stat-row {
+    display: flex;
+    gap: 0.8rem;
+    margin: 1rem 0;
+    flex-wrap: wrap;
+  }
+
+  .stat-box {
+    flex: 1;
+    min-width: 120px;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-top: 3px solid var(--green);
+    padding: 0.8rem 1rem;
+  }
+
+  .stat-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--dark);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    color: var(--mid);
+    margin-top: 2px;
+  }
+
+  /* PERFILES */
+  .perfil-card {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .perfil-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0;
+  }
+
+  .badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 400;
+    color: var(--mid);
+    background: var(--light);
+    padding: 1px 6px;
+  }
+
+  .accent-1 { border-left: 4px solid #2d6a4f; }
+  .accent-2 { border-left: 4px solid #e76f51; }
+  .accent-3 { border-left: 4px solid #6c757d; }
+
+  /* MÉTODO GRID */
+  .method-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin: 0.8rem 0;
+  }
+
+  .method-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 0.6rem 0.8rem;
+  }
+
+  .method-item strong {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 2px;
+  }
+
+  .method-item span { font-size: 0.82rem; }
+
+  /* INSTRUMENTO TABLE */
+  .dim-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    margin: 0.8rem 0;
+    font-size: 0.83rem;
+  }
+
+  .dim-table thead tr {
+    background: var(--dark);
+    color: #fff;
+  }
+
+  .dim-table th {
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .dim-table td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .dim-table tr:last-child td { border-bottom: none; }
+
+  .dim-table .dim-name {
+    font-weight: 600;
+    color: var(--dark);
+    white-space: nowrap;
+  }
+
+  .dim-table .n-items {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--green);
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .items-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.3rem 0 0;
+  }
+
+  .items-list li {
+    font-size: 0.78rem;
+    color: #444;
+    padding: 0.2rem 0;
+    border-bottom: 1px dotted #eee;
+    padding-left: 0.8rem;
+    position: relative;
+  }
+
+  .items-list li::before {
+    content: "·";
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  .items-list li:last-child { border-bottom: none; }
+
+  .escala-note {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--mid);
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.8rem;
+    margin-top: 0.5rem;
+  }
+
+  /* GRADIENTES */
+  .gradient-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .gradient-box strong {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 0.3rem;
+  }
+
+  .gradient-arrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--green);
+  }
+
+  /* LIMITACIONES */
+  .limit-list {
+    list-style: disc;
+    padding-left: 1.2rem;
+  }
+
+  .limit-list li {
+    font-size: 0.85rem;
+    color: #444;
+    margin-bottom: 0.4rem;
+  }
+
+  /* REFERENCIAS */
+  .ref-list { list-style: none; }
+
+  .ref-list li {
+    font-size: 0.78rem;
+    color: #444;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid #eee;
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+    line-height: 1.5;
+  }
+
+  .ref-list li:last-child { border-bottom: none; }
+
+  footer {
+    background: var(--dark);
+    color: #aaa;
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.72rem;
+    font-family: 'IBM Plex Mono', monospace;
+    line-height: 1.8;
+  }
+
+  footer a {
+    color: var(--orange);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  footer a:hover {
+    color: #fff;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="event-tag">XX JOTEFA 2026 — Material completo del póster científico</p>
+  <h1>Perfiles de uso de inteligencia artificial entre estudiantes de ingeniería</h1>
+  <p class="subtitle">Un estudio en la Facultad de Ciencias Forestales (UNaM)</p>
+  <p class="authors">
+    Julio A. Romero · Yanet A. Medina · Tamara A. Krentz · Iara G. Gimenez · Flavia R. Acosta · Carolina E. Reckziegel<br>
+    Profesorado Universitario en Ciencias Biológicas — FCF, UNaM &nbsp;|&nbsp; julio.romero@fcf.unam.edu.ar
+  </p>
+</header>
+
+<nav>
+  <a href="#resumen">Resumen</a>
+  <a href="#metodologia">Metodología</a>
+  <a href="#instrumento">Instrumento</a>
+  <a href="#perfiles">Perfiles</a>
+  <a href="#gradientes">Gradientes</a>
+  <a href="#limitaciones">Limitaciones</a>
+  <a href="#referencias">Referencias</a>
+</nav>
+
+<main>
+
+  <!-- RESUMEN -->
+  <section id="resumen">
+    <h2>Resumen ampliado</h2>
+    <p>La expansión de la IA en la educación superior reconfigura las prácticas de estudio y la producción de conocimiento. En carreras de ingeniería, donde el vínculo con la tecnología es especialmente intenso, resulta relevante indagar su apropiación y los criterios éticos asociados. Este estudio analiza y caracteriza perfiles de uso de IA en tres carreras de la Facultad de Ciencias Forestales — Ingeniería Agronómica, Forestal e Industrias de la Madera —, focalizando en patrones de uso, actitudes, aprendizajes percibidos y consideraciones éticas.</p>
+    <p>Se realizó un estudio cuantitativo no experimental, exploratorio-descriptivo. En el segundo semestre de 2025 se encuestó a 80 estudiantes, de los cuales 76 reportaron uso académico de IA. Se construyeron cinco índices — frecuencia de uso, prácticas, actitudes, aprendizajes y ética — y el análisis en R combinó estadísticos descriptivos, pruebas no paramétricas (Kruskal-Wallis y Dunn con corrección de Bonferroni), clúster jerárquico (Ward) y ACP.</p>
+    <p>Los resultados muestran una valoración mayormente positiva de la IA, con promedios intermedios-altos en actitudes, aprendizajes y ética. El análisis de conglomerados permitió distinguir tres perfiles con rasgos bien definidos: intensivos (n = 31), cautelosos (n = 27) y distantes (n = 18). Las pruebas de Kruskal-Wallis evidencian diferencias significativas en todos los índices (p &lt; 0.001). El ACP explica el 76,3% de la varianza, con un primer eje asociado a la intensidad e integración del uso y un segundo eje donde la ética aparece como dimensión transversal y diferenciadora.</p>
+    <p>Los hallazgos muestran una relación diversa con la IA que combina usos instrumentales y exploratorios con decisiones éticas, confirmando modos diferenciados de apropiación tecnológica en ingeniería y la necesidad de estrategias pedagógicas sensibles a esas diferencias.</p>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <span class="stat-num">80</span>
+        <span class="stat-label">estudiantes encuestados (2º sem. 2025)</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">76</span>
+        <span class="stat-label">usuarios de IA con fines académicos</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">76,3%</span>
+        <span class="stat-label">varianza explicada por el ACP</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">p &lt; .001</span>
+        <span class="stat-label">diferencias entre perfiles en todos los índices</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- METODOLOGÍA -->
+  <section id="metodologia">
+    <h2>Metodología detallada</h2>
+    <div class="method-grid">
+      <div class="method-item">
+        <strong>Diseño</strong>
+        <span>Cuantitativo no experimental, exploratorio-descriptivo</span>
+      </div>
+      <div class="method-item">
+        <strong>Período</strong>
+        <span>Segundo semestre de 2025</span>
+      </div>
+      <div class="method-item">
+        <strong>Análisis de clúster</strong>
+        <span>Jerárquico aglomerativo, método de Ward, distancia euclidiana</span>
+      </div>
+      <div class="method-item">
+        <strong>Reducción dimensional</strong>
+        <span>ACP sobre índices estandarizados (z-score), implementado en R</span>
+      </div>
+      <div class="method-item">
+        <strong>Pruebas de diferencias</strong>
+        <span>Kruskal-Wallis + Dunn con corrección de Bonferroni</span>
+      </div>
+      <div class="method-item">
+        <strong>Carreras incluidas</strong>
+        <span>Ing. Agronómica, Ing. Forestal, Ing. en Industrias de la Madera</span>
+      </div>
+    </div>
+    <p>Los cinco índices fueron estandarizados antes del análisis multivariado. Cada índice integra múltiples ítems de la escala Likert 1–5, agregados por promedio simple por dimensión.</p>
+  </section>
+
+  <!-- INSTRUMENTO -->
+  <section id="instrumento">
+    <h2>Instrumento completo</h2>
+    <p>Cuestionario autoadministrado de 30 ítems distribuidos en 5 dimensiones, aplicado mediante Google Forms. Participación anónima, voluntaria y confidencial.</p>
+
+    <div class="escala-note">
+      Escala de respuesta: 1 = Nunca / Totalmente en desacuerdo · 2 = Raramente / En desacuerdo · 3 = A veces / Ni de acuerdo ni en desacuerdo · 4 = Frecuentemente / De acuerdo · 5 = Siempre / Totalmente de acuerdo
+    </div>
+
+    <table class="dim-table" style="margin-top:1rem;">
+      <thead>
+        <tr>
+          <th>Dimensión</th>
+          <th style="text-align:center;">Ítems</th>
+          <th>Enunciados</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="dim-name">Frecuencia<br>de uso</td>
+          <td class="n-items">6</td>
+          <td>
+            <ul class="items-list">
+              <li>Uso herramientas de IA para redactar textos académicos.</li>
+              <li>Utilizo IA para buscar y comprender información.</li>
+              <li>Empleo IA para revisar y corregir ortografía o estilo.</li>
+              <li>Uso IA para estudiar y preparar exámenes.</li>
+              <li>Genero imágenes, esquemas o mapas conceptuales con IA.</li>
+              <li>Utilizo IA para resolver ejercicios matemáticos, estadísticos o de programación.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="dim-name">Prácticas<br>(integración)</td>
+          <td class="n-items">5</td>
+          <td>
+            <ul class="items-list">
+              <li>Planifico o estructuro tareas académicas con ayuda de IA.</li>
+              <li>Comparo ideas propias con las de la IA para enriquecer mi perspectiva.</li>
+              <li>Integro respuestas de IA en mis trabajos luego de analizarlas críticamente.</li>
+              <li>Recurro a IA para mejorar la coherencia y claridad de mis textos.</li>
+              <li>Uso respuestas de IA como insumo, pero siempre las adapto con mis ideas.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="dim-name">Actitudes</td>
+          <td class="n-items">6</td>
+          <td>
+            <ul class="items-list">
+              <li>Me interesa aprender a usar la IA de forma crítica y ética.</li>
+              <li>Considero que la IA puede mejorar mi desempeño académico.</li>
+              <li>Confío en los contenidos informativos generados por la IA.</li>
+              <li>Me siento cómodo/a usando IA para aprender.</li>
+              <li>Me gustaría que su uso se oriente pedagógicamente en el aula.</li>
+              <li>Veo el uso de IA como parte del futuro de la educación.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="dim-name">Aprendizajes</td>
+          <td class="n-items">6</td>
+          <td>
+            <ul class="items-list">
+              <li>La IA me ayuda a comprender mejor los contenidos.</li>
+              <li>Me motiva a explorar más profundamente los temas.</li>
+              <li>Me hace repensar o cuestionar los contenidos que estudio.</li>
+              <li>Complementa mis estrategias habituales de estudio.</li>
+              <li>Me ayuda a organizar ideas y tomar apuntes.</li>
+              <li>Me permite aprender de forma más autónoma.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="dim-name">Ética</td>
+          <td class="n-items">7</td>
+          <td>
+            <ul class="items-list">
+              <li>Me preocupa que se use IA sin conocer sus límites o sesgos.</li>
+              <li>Debería haber más diálogo institucional sobre IA en educación.</li>
+              <li>Es importante citar si se utilizó IA en trabajos académicos.</li>
+              <li>Me interesa que su uso respete principios de equidad y accesibilidad.</li>
+              <li>La IA debe complementar, no reemplazar, el pensamiento humano.</li>
+              <li>Me genera dudas éticas el uso de IA para tareas evaluativas.</li>
+              <li>Considero problemático si se usa IA para copiar trabajos sin reflexión.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PERFILES -->
+  <section id="perfiles">
+    <h2>Descripción extendida de los perfiles</h2>
+
+    <div class="perfil-card accent-1">
+      <h3>Perfil 1 — Intensivos <span class="badge">n = 31</span></h3>
+      <p>Alta frecuencia de uso e integración sistemática de la IA en diversas tareas académicas. Puntuaciones elevadas en actitudes y aprendizajes, que indican una apropiación confiada e instrumental. Ingeniería Agronómica predomina en este perfil. En ética, sus valores son altos pero inferiores a los del Perfil 2.</p>
+    </div>
+
+    <div class="perfil-card accent-2">
+      <h3>Perfil 2 — Cautelosos <span class="badge">n = 27</span></h3>
+      <p>Uso moderado y selectivo: recurren a la IA cuando la consideran pertinente, manteniendo cierta distancia hacia prácticas más complejas. Se distinguen por los valores más altos en la dimensión ética, lo que indica una evaluación prudente de los límites de estas herramientas.</p>
+    </div>
+
+    <div class="perfil-card accent-3">
+      <h3>Perfil 3 — Distantes <span class="badge">n = 18</span></h3>
+      <p>Uso esporádico y baja integración académica. Puntuaciones menores en todos los índices, incluyendo ética. Distribución más equilibrada entre las tres carreras. Evidencian dudas o menor familiaridad con el potencial de las herramientas de IA.</p>
+    </div>
+  </section>
+
+  <!-- GRADIENTES -->
+  <section id="gradientes">
+    <h2>Gradientes entre perfiles (Dunn post-hoc)</h2>
+
+    <div class="gradient-box">
+      <strong>Frecuencia y Prácticas</strong>
+      <span class="gradient-arrow">Intensivos &gt; Cautelosos = Distantes</span>
+      <p style="margin-top:0.3rem;font-size:0.8rem;color:var(--mid);">El Perfil 1 supera significativamente a los perfiles 2 y 3.</p>
+    </div>
+
+    <div class="gradient-box">
+      <strong>Actitudes y Aprendizajes</strong>
+      <span class="gradient-arrow">Intensivos &gt; Cautelosos &gt; Distantes</span>
+      <p style="margin-top:0.3rem;font-size:0.8rem;color:var(--mid);">Gradiente completo, todos los contrastes significativos.</p>
+    </div>
+
+    <div class="gradient-box">
+      <strong>Ética</strong>
+      <span class="gradient-arrow">Cautelosos &gt; Intensivos &gt; Distantes</span>
+      <p style="margin-top:0.3rem;font-size:0.8rem;color:var(--mid);">Inversión del gradiente: el Perfil 2 lidera en esta dimensión.</p>
+    </div>
+  </section>
+
+  <!-- LIMITACIONES -->
+  <section id="limitaciones">
+    <h2>Limitaciones del estudio</h2>
+    <ul class="limit-list">
+      <li>Muestreo no probabilístico: resultados no generalizables más allá de la población estudiada.</li>
+      <li>Diseño transversal: no permite inferencias causales sobre la apropiación de IA.</li>
+      <li>Autoinforme: posible sesgo de deseabilidad social, especialmente en la dimensión ética.</li>
+      <li>Los índices fueron construidos ad hoc y no cuentan con validación psicométrica publicada.</li>
+    </ul>
+  </section>
+
+  <!-- REFERENCIAS -->
+  <section id="referencias">
+    <h2>Referencias bibliográficas</h2>
+    <ul class="ref-list">
+      <li>Bozkurt, A., et al. (2023). Speculative futures on ChatGPT and generative artificial intelligence in education. <em>Asian Journal of Distance Education, 18</em>(1), 53–130.</li>
+      <li>Chan, C. K. Y. (2023). A comprehensive AI policy education framework for university teaching and learning. <em>International Journal of Educational Technology in Higher Education, 20</em>, 38.</li>
+      <li>Cope, B., & Kalantzis, M. (2023). Towards a new learning: The Scholar social knowledge-building system. <em>E-Learning and Digital Media, 20</em>(2), 1–24.</li>
+      <li>Crompton, H., & Burke, D. (2023). Artificial intelligence in higher education: The state of the field. <em>International Journal of Educational Technology in Higher Education, 20</em>, 22.</li>
+      <li>Luckin, R., Holmes, W., Griffiths, M., & Forcier, L. B. (2016). <em>Intelligence unleashed: An argument for AI in education</em>. Pearson.</li>
+      <li>Zawacki-Richter, O., et al. (2019). Systematic review of research on artificial intelligence applications in higher education. <em>International Journal of Educational Technology in Higher Education, 16</em>, 39.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  FCF · UNaM · JOTEFA 2026<br>
+  <a href="https://orcid.org/0000-0003-2223-6391" target="_blank">ORCID: 0000-0003-2223-6391</a> · <a href="mailto:julio.romero@fcf.unam.edu.ar">julio.romero@fcf.unam.edu.ar</a><br>
+  Material completo del póster — resumen, instrumento y referencias
+</footer>
+
+</body>
+</html>
