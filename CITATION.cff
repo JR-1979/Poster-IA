@@ -1,0 +1,72 @@
+cff-version: 1.2.0
+message: "Si usás este trabajo, citá el resumen publicado que figura en preferred-citation."
+type: dataset
+title: "Perfiles de uso de inteligencia artificial entre estudiantes de ingeniería: un estudio en la Facultad de Ciencias Forestales (UNaM)"
+abstract: >-
+  Póster presentado en las XX Jornadas Técnicas Forestales y Ambientales
+  (JOTEFA), Facultad de Ciencias Forestales, Universidad Nacional de Misiones,
+  Eldorado, abril de 2026. Caracteriza perfiles de uso de inteligencia
+  artificial entre estudiantes de tres carreras de ingeniería de la FCF-UNaM
+  a partir de una encuesta a 80 estudiantes, con índices de frecuencia de uso,
+  prácticas, actitudes, aprendizajes y ética, análisis de conglomerados (Ward)
+  y análisis de componentes principales.
+authors:
+  - family-names: Romero
+    given-names: Julio Alfredo
+    orcid: "https://orcid.org/0000-0003-2223-6391"
+    affiliation: "Facultad de Ciencias Forestales, Universidad Nacional de Misiones"
+  - family-names: Medina
+    given-names: Yanet Ailyn
+    affiliation: "Facultad de Ciencias Forestales, Universidad Nacional de Misiones"
+  - family-names: Krentz
+    given-names: Tamara Ayelen
+    affiliation: "Facultad de Ciencias Forestales, Universidad Nacional de Misiones"
+  - family-names: Gimenez
+    given-names: Iara Guadalupe
+    affiliation: "Facultad de Ciencias Forestales, Universidad Nacional de Misiones"
+  - family-names: Acosta
+    given-names: Flavia Ramona
+    affiliation: "Facultad de Ciencias Forestales, Universidad Nacional de Misiones"
+  - family-names: Reckziegel
+    given-names: Carolina Ester
+    orcid: "https://orcid.org/0009-0005-5345-2419"
+    affiliation: "Facultad de Ciencias Forestales, Universidad Nacional de Misiones"
+version: v1.0
+license: CC-BY-4.0
+url: "https://jr-1979.github.io/Poster-IA/"
+repository: "https://github.com/JR-1979/Poster-IA"
+keywords:
+  - inteligencia artificial
+  - educación superior
+  - estudiantes de ingeniería
+  - análisis multivariado
+  - apropiación tecnológica
+  - prácticas académicas
+  - artificial intelligence
+  - higher education
+preferred-citation:
+  type: abstract
+  title: "Perfiles de uso de inteligencia artificial entre estudiantes de ingeniería: un estudio en la Facultad de Ciencias Forestales (UNaM)"
+  authors:
+    - family-names: Romero
+      given-names: Julio Alfredo
+      orcid: "https://orcid.org/0000-0003-2223-6391"
+    - family-names: Reckziegel
+      given-names: Carolina Ester
+      orcid: "https://orcid.org/0009-0005-5345-2419"
+    - family-names: Medina
+      given-names: Yanet Ailyn
+    - family-names: Krentz
+      given-names: Tamara Ayelén
+    - family-names: Acosta
+      given-names: Flavia Ramona
+    - family-names: Gimenez
+      given-names: Iara Guadalupe
+  journal: "Revista Forestal Yvyraretá"
+  issue: "34"
+  start: "70"
+  end: "71"
+  year: 2026
+  month: 4
+  doi: 10.36995/j.yvyrareta.2026.003
+  notes: "Suplemento: 20ª Jornadas Técnicas Forestales y Ambientales"
