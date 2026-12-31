@@ -38,3 +38,8 @@ Se sugiere citar el resumen publicado (ver arriba). El botón **Cite this reposi
 ## Licencia
 
 El contenido del póster se distribuye bajo licencia [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.es).
+
+
+## Versión archivada en Zenodo
+
+El póster (versión v1.0) cuenta con un DOI propio, distinto del DOI del resumen publicado: [10.5281/zenodo.25839019](https://doi.org/10.5281/zenodo.25839019). Este identificador permite citar y recuperar la versión archivada del póster.
