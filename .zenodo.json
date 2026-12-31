@@ -1,0 +1,66 @@
+{
+  "upload_type": "poster",
+  "title": "Perfiles de uso de inteligencia artificial entre estudiantes de ingeniería: un estudio en la Facultad de Ciencias Forestales (UNaM)",
+  "description": "<p>Póster presentado en las XX Jornadas Técnicas Forestales y Ambientales (JOTEFA), Facultad de Ciencias Forestales, Universidad Nacional de Misiones, Eldorado, Misiones, Argentina, abril de 2026. Caracteriza perfiles de uso de inteligencia artificial entre estudiantes de Ingeniería Agronómica, Forestal e Industrias de la Madera de la FCF-UNaM a partir de una encuesta a 80 estudiantes, con índices de frecuencia de uso, prácticas, actitudes, aprendizajes y ética, análisis de conglomerados (Ward) y análisis de componentes principales.</p>",
+  "creators": [
+    {
+      "name": "Romero, Julio Alfredo",
+      "orcid": "0000-0003-2223-6391",
+      "affiliation": "Facultad de Ciencias Forestales, Universidad Nacional de Misiones"
+    },
+    {
+      "name": "Medina, Yanet Ailyn",
+      "affiliation": "Facultad de Ciencias Forestales, Universidad Nacional de Misiones"
+    },
+    {
+      "name": "Krentz, Tamara Ayelen",
+      "affiliation": "Facultad de Ciencias Forestales, Universidad Nacional de Misiones"
+    },
+    {
+      "name": "Gimenez, Iara Guadalupe",
+      "affiliation": "Facultad de Ciencias Forestales, Universidad Nacional de Misiones"
+    },
+    {
+      "name": "Acosta, Flavia Ramona",
+      "affiliation": "Facultad de Ciencias Forestales, Universidad Nacional de Misiones"
+    },
+    {
+      "name": "Reckziegel, Carolina Ester",
+      "affiliation": "Facultad de Ciencias Forestales, Universidad Nacional de Misiones",
+      "orcid": "0009-0005-5345-2419"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "language": "spa",
+  "keywords": [
+    "inteligencia artificial",
+    "educación superior",
+    "estudiantes de ingeniería",
+    "análisis multivariado",
+    "apropiación tecnológica",
+    "prácticas académicas",
+    "artificial intelligence",
+    "higher education"
+  ],
+  "conference_title": "XX Jornadas Técnicas Forestales y Ambientales (JOTEFA)",
+  "conference_acronym": "JOTEFA 2026",
+  "conference_place": "Eldorado, Misiones, Argentina",
+  "related_identifiers": [
+    {
+      "identifier": "10.36995/j.yvyrareta.2026.003",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "https://jr-1979.github.io/Poster-IA/",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    }
+  ],
+  "communities": [
+    {
+      "identifier": "formacion-docente-fcf-unam"
+    }
+  ]
+}
